@@ -50,13 +50,13 @@ const SingleImage = ({ singleImage }: SingleImageProps) => {
         className={`${imageClasses} ${imageSizes[imageSize]}`}
       />
 
-      <button
+        { singleImage.includeInGallery && ( <button
         onClick={() => openLightbox(image.id)}
         className="absolute bottom-2 right-2 z-10 rounded-full bg-black/50 p-2 text-white hover:bg-black/70 "
         aria-label="Open image in lightbox"
       >
         <FontAwesomeIcon icon={faCamera} />
-      </button>
+      </button> ) }
     </div>
    
   )

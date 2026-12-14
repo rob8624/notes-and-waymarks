@@ -14,6 +14,7 @@ export interface ImageBlock extends IStrapiBaseEntity {
     image: IStrapiMedia
     settings: IImageSettings
     imageCaption : IImageCaption | null
+    includeInGallery : boolean
   }
 }
 
