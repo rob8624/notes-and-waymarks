@@ -25,6 +25,9 @@
       "type": "component",
       "component": "images.image-caption",
       "repeatable": false
+    },
+    "includeInGallery": {
+      "type": "boolean"
     }
   },
   "config": {}

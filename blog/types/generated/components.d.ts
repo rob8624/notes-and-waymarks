@@ -119,6 +119,7 @@ export interface ImagesImage extends Struct.ComponentSchema {
   attributes: {
     image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     imageCaption: Schema.Attribute.Component<'images.image-caption', false>;
+    includeInGallery: Schema.Attribute.Boolean;
     settings: Schema.Attribute.Component<'images.image-settings', false> &
       Schema.Attribute.Required;
   };
