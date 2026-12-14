@@ -111,7 +111,8 @@ const getGalleryImages = (): Array<IStrapiMedia> => {
 
   for (const block of postData.content) {
     if (block.__component === 'blocks.image') {
-      addImage(block.singleImage.image, block.singleImage.imageCaption?.caption)
+      if(block.singleImage.includeInGallery){
+      addImage(block.singleImage.image, block.singleImage.imageCaption?.caption)}
     }
 
     if (block.__component === 'blocks.multiple-images') {

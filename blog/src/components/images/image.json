@@ -27,7 +27,8 @@
       "repeatable": false
     },
     "includeInGallery": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
     }
   },
   "config": {}
