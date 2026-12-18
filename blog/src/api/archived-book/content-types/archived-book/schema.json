@@ -1,0 +1,38 @@
+{
+  "kind": "collectionType",
+  "collectionName": "archived_books",
+  "info": {
+    "singularName": "archived-book",
+    "pluralName": "archived-books",
+    "displayName": "Archived Book"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "bookName": {
+      "type": "string",
+      "required": true
+    },
+    "author": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "text"
+    },
+    "image": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "archivedAt": {
+      "type": "datetime"
+    }
+  }
+}
