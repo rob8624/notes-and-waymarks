@@ -33,6 +33,21 @@
     },
     "archivedAt": {
       "type": "datetime"
+    },
+    "rating": {
+      "type": "enumeration",
+      "enum": [
+        "one",
+        "two",
+        "three",
+        "four",
+        "five",
+        "six",
+        "seven",
+        "eight",
+        "nine",
+        "ten"
+      ]
     }
   }
 }
