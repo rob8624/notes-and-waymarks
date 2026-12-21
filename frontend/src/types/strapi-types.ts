@@ -199,6 +199,19 @@ export interface IComment extends IStrapiBaseEntity {
 }
 
 
+export interface IArchivedBook {
+  id: number
+  documentId: string
+  bookName: string
+  author?: string | null
+  summary?: string | null
+  image?: IStrapiMedia[] | null 
+  archivedAt: string
+  createdAt: string
+  updatedAt: string
+  rating?: string | null
+}
+
 
 // Wrapper for Strapi "collection type" responses (Posts, Categories)
 // data is an array, meta contains real pagination info

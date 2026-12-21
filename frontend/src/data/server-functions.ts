@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { sdk } from "./strapi-sdk"
 
-import type { ILink, ILinkCategory, IHeaderResponse, IFooterResponse, ISiteSettingsResponse, IPostsResponse, ICategoriesResponse } from '#/types/strapi-types';
+import type { ILink, ILinkCategory, IHeaderResponse, IFooterResponse, ISiteSettingsResponse, IPostsResponse, ICategoriesResponse, IArchivedBook } from '#/types/strapi-types';
 
 
 
@@ -221,3 +221,20 @@ export const getCategories = async (): Promise<ILinkCategory[]> => {
   return res.data as unknown as ILinkCategory[]
 }
 
+//ARCHIVED BOOKS
+
+const getArchivedBooks = async (): Promise<IArchivedBook[]> => {
+  const res = await sdk.collection('archived-books').find({
+    populate: { image: { fields: ['url', 'formats', 'alternativeText'] } },
+    sort: ['archivedAt:desc'],
+    pagination: { pageSize: 100 },
+  })
+
+  return res.data as unknown as IArchivedBook[]
+}
+
+export const getArchivedBooksData = createServerFn({ method: 'GET' }).handler(
+  async () => {
+    return await getArchivedBooks()
+  },
+)

@@ -11,8 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as LinksRouteImport } from './routes/links'
+import { Route as ArchiveRouteImport } from './routes/archive'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PostsPostSlugRouteImport } from './routes/posts/$postSlug'
+import { Route as ArchiveBooksRouteImport } from './routes/archive/books'
 import { Route as ApiArchiveBookRouteImport } from './routes/api/archive-book'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -25,6 +27,11 @@ const LinksRoute = LinksRouteImport.update({
   path: '/links',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArchiveRoute = ArchiveRouteImport.update({
+  id: '/archive',
+  path: '/archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -35,6 +42,11 @@ const PostsPostSlugRoute = PostsPostSlugRouteImport.update({
   path: '/posts/$postSlug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArchiveBooksRoute = ArchiveBooksRouteImport.update({
+  id: '/books',
+  path: '/books',
+  getParentRoute: () => ArchiveRoute,
+} as any)
 const ApiArchiveBookRoute = ApiArchiveBookRouteImport.update({
   id: '/api/archive-book',
   path: '/api/archive-book',
@@ -43,43 +55,65 @@ const ApiArchiveBookRoute = ApiArchiveBookRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/archive': typeof ArchiveRouteWithChildren
   '/links': typeof LinksRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/archive-book': typeof ApiArchiveBookRoute
+  '/archive/books': typeof ArchiveBooksRoute
   '/posts/$postSlug': typeof PostsPostSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/archive': typeof ArchiveRouteWithChildren
   '/links': typeof LinksRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/archive-book': typeof ApiArchiveBookRoute
+  '/archive/books': typeof ArchiveBooksRoute
   '/posts/$postSlug': typeof PostsPostSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/archive': typeof ArchiveRouteWithChildren
   '/links': typeof LinksRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/archive-book': typeof ApiArchiveBookRoute
+  '/archive/books': typeof ArchiveBooksRoute
   '/posts/$postSlug': typeof PostsPostSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/links' | '/sitemap.xml' | '/api/archive-book' | '/posts/$postSlug'
-  fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/links' | '/sitemap.xml' | '/api/archive-book' | '/posts/$postSlug'
-  id:
-    | '__root__'
     | '/'
+    | '/archive'
     | '/links'
     | '/sitemap.xml'
     | '/api/archive-book'
+    | '/archive/books'
+    | '/posts/$postSlug'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/'
+    | '/archive'
+    | '/links'
+    | '/sitemap.xml'
+    | '/api/archive-book'
+    | '/archive/books'
+    | '/posts/$postSlug'
+  id:
+    | '__root__'
+    | '/'
+    | '/archive'
+    | '/links'
+    | '/sitemap.xml'
+    | '/api/archive-book'
+    | '/archive/books'
     | '/posts/$postSlug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ArchiveRoute: typeof ArchiveRouteWithChildren
   LinksRoute: typeof LinksRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiArchiveBookRoute: typeof ApiArchiveBookRoute
@@ -102,6 +136,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LinksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/archive': {
+      id: '/archive'
+      path: '/archive'
+      fullPath: '/archive'
+      preLoaderRoute: typeof ArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -116,6 +157,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PostsPostSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/archive/books': {
+      id: '/archive/books'
+      path: '/books'
+      fullPath: '/archive/books'
+      preLoaderRoute: typeof ArchiveBooksRouteImport
+      parentRoute: typeof ArchiveRoute
+    }
     '/api/archive-book': {
       id: '/api/archive-book'
       path: '/api/archive-book'
@@ -126,8 +174,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface ArchiveRouteChildren {
+  ArchiveBooksRoute: typeof ArchiveBooksRoute
+}
+
+const ArchiveRouteChildren: ArchiveRouteChildren = {
+  ArchiveBooksRoute: ArchiveBooksRoute,
+}
+
+const ArchiveRouteWithChildren =
+  ArchiveRoute._addFileChildren(ArchiveRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ArchiveRoute: ArchiveRouteWithChildren,
   LinksRoute: LinksRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiArchiveBookRoute: ApiArchiveBookRoute,

@@ -1,4 +1,4 @@
-import { getCategories, getFooterData, getHeaderData, getLinkData, getPostsData, getSiteSettings, } from "./server-functions"
+import { getCategories, getFooterData, getHeaderData, getLinkData, getPostsData, getSiteSettings, getArchivedBooksData } from "./server-functions"
 
 export const strapiAPI = {
     header : {
@@ -22,5 +22,8 @@ export const strapiAPI = {
     links: {
         getLinkData,
         getCategories
+    },
+    archive: {
+        getArchivedBooksData
     }
 }

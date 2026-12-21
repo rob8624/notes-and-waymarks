@@ -110,7 +110,7 @@ function Home() {
 
             
             
-            <div className=' hidden lg:flex flex-col gap-1'>
+            <div className=' hidden lg:flex flex-col gap-1  mb-5'>
               <div className='font-cabin text-sm'>Filter posts</div>
               <Category categories={categories} activeCategory={search.category} />
               

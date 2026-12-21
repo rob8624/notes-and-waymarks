@@ -128,3 +128,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     </html>
   )
 }
+
+declare module '@tanstack/react-router' {
+  interface StaticDataRouteOption {
+    title?: string
+    description?: string
+  }
+}
