@@ -101,10 +101,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <ThemeProvider>
-          <div className="min-h-screen w-full max-w-7xl mx-auto grid grid-rows-[auto_1fr_auto] ">
+          <div className="h-screen w-full max-w-7xl mx-auto grid grid-rows-[auto_1fr_auto] md:p-2  ">
             
               <Header />
-              <div className='pt-1 md:pt-10 p-1'>
+              <div className='pt-1 md:pt-10 p-1 flex'>
                 {children}
               </div>
               <Footer />

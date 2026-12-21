@@ -70,7 +70,7 @@ function Home() {
       <main className='grid grid-cols-1 grid-rows-[auto_1fr] lg:grid-cols-[3fr_1fr] lg:grid-rows-1'>
         
         {/* artlices */}
-        <section className='order-1 md:order-1  flex flex-col lg:flex-row gap-2 mr-5 sm:border-r-2'>
+        <section className='order-1 md:order-1  flex flex-col lg:flex-row gap-2 mr-5 lg:border-r-2'>
           <div className='flex lg:hidden justify-center items-center text-center sm:flex-none'>
             <HomePageMessage data={siteSettings.homePageMessage}/>
           </div>
@@ -79,7 +79,7 @@ function Home() {
               <Category categories={categories} activeCategory={search.category} />
               
             </div>
-          <div className='sm:flex-1 border-b-2 sm:border-b-0 sm:border-r-2 pr-2'>
+          <div className='sm:flex-1 border-b-2 sm:border-b-0 lg:border-r-2 pr-2'>
             <h2 className='sm:mt-4 text-2xl font-albert font-bold bg-primary p-2 w-fit text-on-primary '>Articles</h2>
             <p className='font-cabin text-gray-500 italic'>{siteSettings.articleMessage}</p>
             
@@ -88,7 +88,7 @@ function Home() {
           <div className='sm:flex-4 flex flex-col'>
             <Pagination page={search.page} totalPages={totalPages}/>
  
-            <div className='flex gap-2 flex-col justify-evenly h-full'>
+            <div className='flex gap-2 flex-col justify-start pt-10 h-full'>
               {posts.map((post: IPostData) => <PostCard key={posts.documentId} {...post}/>)}
               
             </div>
@@ -101,32 +101,28 @@ function Home() {
         
         
         
-        {/* sidebar */}
-        <section className='order-1 lg:order-2 flex flex-col gap-2 mb-10 lg:mb-0 sm:h-[90%]'>
-          <div className='hidden lg:flex justify-center items-center text-center sm:flex-none'>
-            <HomePageMessage data={siteSettings.homePageMessage}/>
-          </div>
-          <div className=' flex-1 order-2 md:order-1'>
+       {/* sidebar */}
+<section className='order-1 lg:order-2 flex flex-col gap-6 mb-10 lg:mb-0 sm:h-[90%]'>
+  <div className='hidden lg:flex justify-center items-center text-center sm:flex-none'>
+    <HomePageMessage data={siteSettings.homePageMessage}/>
+  </div>
 
-            
-            
-            <div className=' hidden lg:flex flex-col gap-1  mb-5'>
-              <div className='font-cabin text-sm'>Filter posts</div>
-              <Category categories={categories} activeCategory={search.category} />
-              
-            </div>
-          </div>
-          
-          <div className='flex-1 flex  gap-5 flex-col sm:items-start sm:justify-start order-1 md:order-2'>
-            <div className='flex-1 '>
-              <HomePageBook  data={siteSettings.homePageBook} /> 
-            </div>
-            <div className='flex flex-col flex-3 sm:flex-1'>
-              <ImageOfTheMoment imageOfTheMoment={siteSettings.momentImage}/>
-            </div>
-          
-          </div>
-        </section>
+  <div className='order-2 md:order-1'>
+    <div className='hidden lg:flex flex-col gap-1'>
+      <div className='font-cabin text-sm'>Filter posts</div>
+      <Category categories={categories} activeCategory={search.category} />
+    </div>
+  </div>
+
+  <div className='flex gap-5 flex-col sm:items-start sm:justify-start order-1 md:order-2 lg:mt-10'>
+    <div>
+      <HomePageBook data={siteSettings.homePageBook} />
+    </div>
+    <div className='flex flex-col'>
+      <ImageOfTheMoment imageOfTheMoment={siteSettings.momentImage}/>
+    </div>
+  </div>
+</section>
         
       </main>
       
