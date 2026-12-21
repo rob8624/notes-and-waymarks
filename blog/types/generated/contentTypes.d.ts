@@ -484,6 +484,7 @@ export interface ApiArchivedBookArchivedBook
         'ten',
       ]
     >;
+    reviewUrl: Schema.Attribute.String;
     summary: Schema.Attribute.Text;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &

@@ -16,3 +16,14 @@ export function formatDate(iso: string): string {
     timeZone: 'UTC',
   })
 }
+
+
+export const isSafeUrl = (value?: string | null): boolean => {
+  if (!value) return false
+  try {
+    const { protocol } = new URL(value)
+    return protocol === 'http:' || protocol === 'https:'
+  } catch {
+    return false
+  }
+}

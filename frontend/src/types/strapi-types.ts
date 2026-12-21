@@ -210,6 +210,7 @@ export interface IArchivedBook {
   createdAt: string
   updatedAt: string
   rating?: string | null
+  reviewUrl: string | null
 }
 
 

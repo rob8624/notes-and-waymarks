@@ -1,7 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { getArchivedBooksData} from '#/data/server-functions'
 import type { IArchivedBook } from '#/types/strapi-types'
-import { formatDate } from '#/lib/utils'
+import { formatDate, isSafeUrl } from '#/lib/utils'
+
 
 export const Route = createFileRoute('/archive/books')({
 staticData: { title: 'Books', description: 'books we have featured' },    
@@ -50,6 +51,11 @@ const stars = book.rating ? ratingLabels[book.rating] : null
                 Archived on {formatDate(book.archivedAt)}
                 </time>
            <div><span className='font-bold'>Star rating</span> {stars ? '★'.repeat(stars) + '☆'.repeat(10 - stars): 'not reviewed'}</div>
+           {isSafeUrl(book.reviewUrl) && (
+  <a href={book.reviewUrl!} target="_blank" rel="noreferrer noopener" className="underline font-cabin">
+    Read the review
+  </a>
+)}
         </div>
       </div>
       

@@ -48,6 +48,10 @@
         "nine",
         "ten"
       ]
+    },
+    "reviewUrl": {
+      "type": "string",
+      "regex": "^https?://\\S+$"
     }
   }
 }
