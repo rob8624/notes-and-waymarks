@@ -80,7 +80,7 @@ const getPosts = async ({ page, category, order }: { page: number; category?: st
       
      },
     pagination: { page, pageSize: 3 },
-    sort: [`pinned:asc`, `createdAt:${order}`],
+    sort: [`pinned:desc`, `createdAt:${order}`],
     ...(category && {
       filters: {
         categories: { slug: { $eq: category } },
