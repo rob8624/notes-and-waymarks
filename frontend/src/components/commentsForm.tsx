@@ -4,7 +4,7 @@ import { useForm } from '@tanstack/react-form'
 
 
 interface CommentsFormProps {
-    post: number
+    post: string
 }
 
 

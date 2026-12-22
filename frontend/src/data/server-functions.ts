@@ -46,6 +46,11 @@ const getSettings = async () => {
           image: true,
         },
       },
+       latestNews: {
+        populate: {
+          post: { fields: ['title', 'slug', 'summary'] },
+        },
+      },
       seo: { populate: { shareImage: true } },
     },
   }) as Promise<ISiteSettingsResponse>

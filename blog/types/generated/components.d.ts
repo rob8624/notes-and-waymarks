@@ -99,6 +99,18 @@ export interface FeatureCurrentRead extends Struct.ComponentSchema {
   };
 }
 
+export interface FeatureLatestNews extends Struct.ComponentSchema {
+  collectionName: 'components_feature_latest_news';
+  info: {
+    displayName: 'latest news';
+  };
+  attributes: {
+    post: Schema.Attribute.Relation<'oneToOne', 'api::post.post'>;
+    summary: Schema.Attribute.Text;
+    title: Schema.Attribute.String;
+  };
+}
+
 export interface FeatureMomentImage extends Struct.ComponentSchema {
   collectionName: 'components_feature_moment_images';
   info: {
@@ -191,6 +203,7 @@ declare module '@strapi/strapi' {
       'blocks.richtext': BlocksRichtext;
       'blocks.youtube': BlocksYoutube;
       'feature.current-read': FeatureCurrentRead;
+      'feature.latest-news': FeatureLatestNews;
       'feature.moment-image': FeatureMomentImage;
       'images.image': ImagesImage;
       'images.image-caption': ImagesImageCaption;

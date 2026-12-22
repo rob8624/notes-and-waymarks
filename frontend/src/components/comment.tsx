@@ -5,7 +5,7 @@ import { CommentsForm } from './commentsForm'
 interface CommentsProps {
   submitted: Array<IComment>
   enabled: boolean
-  postId: number
+  postId: string
 }
 
 const formatDate = (iso: string) =>

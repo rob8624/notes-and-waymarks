@@ -15,6 +15,7 @@ import { Category } from '#/components/category'
 import { ImageOfTheMoment } from '#/components/imageOfTheMoment'
 import { HomePageBook } from '#/components/homePageBook'
 import { HomePageMessage } from '#/components/homePageMessage'
+import { LatestNews } from '#/components/latestNews'
 import type { IPostData } from '#/types/strapi-types'
 
 const defaultValues = {
@@ -72,7 +73,10 @@ function Home() {
         {/* artlices */}
         <section className='order-1 md:order-1  flex flex-col lg:flex-row gap-2 mr-5 lg:border-r-2'>
           <div className='flex lg:hidden justify-center items-center text-center sm:flex-none'>
-            <HomePageMessage data={siteSettings.homePageMessage}/>
+            <div className='flex flex-col items-center pb-5'>
+              <HomePageMessage data={siteSettings.homePageMessage}/>
+              <LatestNews data={siteSettings.latestNews} />
+            </div>
           </div>
            <div className='flex lg:hidden flex-col gap-1 pb-2'>
               
@@ -104,9 +108,12 @@ function Home() {
        {/* sidebar */}
 <section className='order-1 lg:order-2 flex flex-col gap-6 mb-10 lg:mb-0 sm:h-[90%]'>
   <div className='hidden lg:flex justify-center items-center text-center sm:flex-none'>
-    <HomePageMessage data={siteSettings.homePageMessage}/>
+    <div className='flex flex-col items-center'>
+      <HomePageMessage data={siteSettings.homePageMessage}/>
+      <LatestNews data={siteSettings.latestNews} />
+    </div>
   </div>
-
+     
   <div className='order-2 md:order-1'>
     <div className='hidden lg:flex flex-col gap-1'>
       <div className='font-cabin text-sm'>Filter posts</div>

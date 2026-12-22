@@ -99,11 +99,19 @@ export interface IImageOfTheMoment {
   caption: string
 }
 
+export interface ILatestNews {
+  id: number
+  title?: string | null
+  summary?: string | null
+  post?: Pick<IPostData, 'title' | 'slug' | 'summary'> | null
+}
+
 export interface ISiteSettingsData extends IStrapiBaseEntity {
   articleMessage: string
   momentImage: IImageOfTheMoment
   homePageBook: IHomePageBook
   homePageMessage : BlocksContent
+  latestNews?: ILatestNews | null
   seo?: seoType
   
 }

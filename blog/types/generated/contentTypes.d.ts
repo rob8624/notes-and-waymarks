@@ -773,6 +773,7 @@ export interface ApiSiteSettingSiteSetting extends Struct.SingleTypeSchema {
       Schema.Attribute.Private;
     homePageBook: Schema.Attribute.Component<'feature.current-read', false>;
     homePageMessage: Schema.Attribute.Blocks;
+    latestNews: Schema.Attribute.Component<'feature.latest-news', false>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
