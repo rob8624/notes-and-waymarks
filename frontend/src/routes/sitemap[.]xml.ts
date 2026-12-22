@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { getAllPostSlugsData } from '#/data/server-functions'
-
-const SITE_URL = 'https://www.notesandwaymarks.com'
+import { SITE_URL } from '#/lib/utils'
 
 type SitemapUrl = {
   loc: string
@@ -19,12 +18,15 @@ export const Route = createFileRoute('/sitemap.xml')({
 
         const staticUrls: SitemapUrl[] = [
           { loc: `${SITE_URL}/`, changefreq: 'daily', priority: '1.0' },
+          { loc: `${SITE_URL}/links`, changefreq: 'monthly', priority: '0.5' },
+          { loc: `${SITE_URL}/archive/books`, changefreq: 'monthly', priority: '0.5' },
         ]
 
         const postUrls: SitemapUrl[] = posts.map((post) => ({
           loc: `${SITE_URL}/posts/${post.slug}`,
           lastmod: post.updatedAt,
           changefreq: 'weekly',
+          priority: '0.8',
         }))
 
         const allUrls: SitemapUrl[] = [...staticUrls, ...postUrls]
@@ -44,7 +46,10 @@ ${allUrls
 </urlset>`
 
         return new Response(xml, {
-          headers: { 'Content-Type': 'application/xml' },
+          headers: {
+            'Content-Type': 'application/xml',
+            'Cache-Control': 'public, max-age=3600',
+          },
         })
       },
     },
