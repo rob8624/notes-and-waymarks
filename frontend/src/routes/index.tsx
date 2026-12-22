@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { stripSearchParams } from '@tanstack/react-router'
 import { Route as RootRoute } from '@/routes/__root'
+import { SITE_URL } from '#/lib/utils'
 
 import {  z } from 'zod'
 
@@ -50,6 +51,18 @@ export const Route = createFileRoute('/')({
     
     return {posts, categories}
     
+  },
+
+  head: ({ match }) => {
+    const { page, category } = match.search
+    const params = new URLSearchParams()
+    if (category) params.set('category', category)
+    if (page > 1) params.set('page', String(page))
+    const qs = params.toString()
+
+    return {
+      links: [{ rel: 'canonical', href: `${SITE_URL}/${qs ? `?${qs}` : ''}` }],
+    }
   },
 
   component: Home

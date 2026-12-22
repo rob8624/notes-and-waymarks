@@ -24,8 +24,8 @@ export const Route = createFileRoute('/links')({
         property: 'og:description',
         content: 'The best links from around the net, hand-picked by Notes and Waymarks.',
       },
-      { property: 'og:url', content: 'https://notesandwaymarks/links' },
-      { property: 'og:image', content: 'https://notesandwaymarks/og-links.png' },
+      { property: 'og:url', content: 'https://notesandwaymarks.com/links' },
+      { property: 'og:image', content: 'https://notesandwaymarks.com/og-links.png' },
 
       // Twitter / X
       { name: 'twitter:card', content: 'summary_large_image' },
@@ -36,7 +36,7 @@ export const Route = createFileRoute('/links')({
       },
       { name: 'twitter:image', content: 'https://notesandwaymarks/og-links.png' },
     ],
-    links: [{ rel: 'canonical', href: 'https://notesandwaymarks/links' }],
+    links: [{ rel: 'canonical', href: 'https://notesandwaymarks.com/links' }],
   }),
   component: RouteComponent,
 })

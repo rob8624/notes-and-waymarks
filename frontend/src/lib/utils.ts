@@ -27,3 +27,5 @@ export const isSafeUrl = (value?: string | null): boolean => {
     return false
   }
 }
+
+export const SITE_URL = 'https://www.notesandwaymarks.com'

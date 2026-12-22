@@ -7,6 +7,7 @@ import { LightBoxProvider } from '#/context/lightboxContext'
 import type { IStrapiMedia } from '#/types/strapi-types'
 import { Lightbox } from '#/components/lightBox'
 import { Comments } from '#/components/comment'
+import { SITE_URL } from '#/lib/utils'
 
 
 const slugSchema = z
@@ -40,7 +41,7 @@ export const Route = createFileRoute(`/posts/$postSlug`)({
     const title = seo?.metaTitle ?? postData.title
     const description = seo?.metaDescription ?? postData.summary
     const image = seo?.shareImage?.url ?? postData.featuredImage?.url
-
+    const url = `${SITE_URL}/posts/${postData.slug}`
     const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -69,11 +70,10 @@ export const Route = createFileRoute(`/posts/$postSlug`)({
         { name: 'twitter:title', content: title },
         { name: 'twitter:description', content: description },
         { name: 'twitter:image', content: image }, 
+        { property: 'og:url', content: url },
         ...(seo?.noIndex ? [{ name: 'robots', content: 'noindex' }] : []),
       ],
-      links: seo?.canonicalUrl
-        ? [{ rel: 'canonical', href: seo.canonicalUrl }]
-        : [],
+        links: [{ rel: 'canonical', href: seo?.canonicalUrl || url }],
          scripts: [
       { 
         type: 'application/ld+json',
@@ -129,6 +129,8 @@ const getGalleryImages = (): Array<IStrapiMedia> => {
  if (!postData) {
     return <div>Post not found</div>
   }
+
+
 
  
   return (
