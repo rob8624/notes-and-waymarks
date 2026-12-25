@@ -62,6 +62,18 @@ export const Route = createFileRoute('/')({
 
     return {
       links: [{ rel: 'canonical', href: `${SITE_URL}/${qs ? `?${qs}` : ''}` }],
+      scripts: [
+      {
+        type: 'application/ld+json',
+        children: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'Notes and Waymarks',
+          alternateName: ['Notes & Waymarks'],
+          url: `${SITE_URL}/`,
+        }),
+      },
+    ],
     }
   },
 
