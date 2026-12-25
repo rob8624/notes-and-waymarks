@@ -7,9 +7,12 @@ import type { IPostData } from "#/types/strapi-types"
 
 
 export function PostCard({title, slug, categories, summary, featuredImage}: IPostData) {
+
+    const image = featuredImage?.formats?.small?.url ?? featuredImage?.url
+
     return (
         
-        <div className="flex flex-col m-2 lg:flex-row md:justify-center md:items-center flex-wrap">
+        <div className="flex flex-col m-2 lg:flex-row md:justify-center md:items-center flex-wrap ">
         <div className="sm:pl-10 grid grid-rows-[3fr_1fr] sm:grid-cols-[2fr_1fr] sm:grid-rows-1 
         bg-primary/60  border-2 rounded-md min-h-60 md:w-[700px] lg:w-[500px]">
               
@@ -18,7 +21,15 @@ export function PostCard({title, slug, categories, summary, featuredImage}: IPos
                     <div className='border-b-2 text-3xl font-cabin p-2 bg-primary/30'>{title}</div>
                     <div className='p-2 flex flex-col justify-between h-full'>
                         <div className='text-sm font-albert'>{summary}</div>
-                        <div className='hidden sm:flex gap-2 flex-wrap bg-pr '>
+                          {image && (
+        <img
+          src={image}
+          alt={featuredImage?.alternativeText ?? title}
+          loading="lazy"
+          className="my-2 rounded-sm max-w-50 max-h-30 object-contain"
+        />
+      )}
+                            <div className='hidden sm:flex gap-2 flex-wrap bg-pr '>
                             {categories.map(item => 
                             <div key={item.id} className='text-on-primary rounded-sm p-1 font-albert capitalize w-fit bg-primary/60'>{item.name}</div>)}
                         </div>
